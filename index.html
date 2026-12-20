@@ -1214,7 +1214,7 @@ const CONFIG = {
   if (shareBtn) {
     shareBtn.addEventListener('click', function(){
       var url = location.href.split('?')[0];
-      var data = { title: 'عيد ميلاد سعيد يا ' + name, text: 'كل سنة وانت طيب', url: url };
+      var data = { title: 'عيد ميلاد سعيد يا ' + name, text: 'كل سنة وانت طيب يا ' + name, url: url };
       if (navigator.share) {
         navigator.share(data).catch(function(){});
         return;
@@ -1237,6 +1237,14 @@ const CONFIG = {
     }
   });
 })();
+</script>
+<script>
+/* شبكة أمان: لو حصل أي خطأ في السكربت الرئيسي، الصفحة تفضل ظاهرة */
+setTimeout(function(){
+  var i = document.getElementById('intro');
+  if (i) { i.classList.add('done'); setTimeout(function(){ i.style.display = 'none'; }, 800); }
+  document.body.classList.add('ready');
+}, 4000);
 </script>
 </body>
 </html>
