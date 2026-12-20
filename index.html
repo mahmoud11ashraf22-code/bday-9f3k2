@@ -259,7 +259,7 @@
   @keyframes drop{0%,100%{opacity:.25;transform:scaleY(.55);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
 
   /* ── الأقسام ── */
-  section{position:relative;z-index:2;padding:104px 24px;content-visibility:auto;contain-intrinsic-size:auto 700px}
+  section{position:relative;z-index:2;padding:104px 24px;scroll-margin-top:72px;content-visibility:auto;contain-intrinsic-size:auto 700px}
   .wrap{max-width:1080px;margin:0 auto}
   .sec-head{text-align:center;margin:0 0 54px}
   .sec-head .eyebrow{display:block;font-size:12px;letter-spacing:.5em;color:var(--gold);margin-bottom:14px}
@@ -470,6 +470,9 @@
   footer p{margin:0;color:var(--muted);font-size:13.5px;letter-spacing:.22em}
   .credit{margin-top:26px;font-size:11px;letter-spacing:.28em;color:rgba(179,170,154,.55)}
 
+  @media (min-width:900px){
+    .candle{transform:scale(1.14);margin:14px auto 26px}
+  }
   @media (max-width:640px){
     .frame{inset:9px}
     .frame i{width:22px;height:22px}
