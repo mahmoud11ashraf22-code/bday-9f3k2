@@ -643,6 +643,84 @@
     transition:background .3s ease, border-color .3s ease, transform .3s ease;
   }
   .fin-replay:hover{background:rgba(216,181,103,.1);border-color:var(--gold);transform:translateY(-2px)}
+
+  /* ── الموسيقى ── */
+  .music{
+    position:fixed;top:12px;left:12px;z-index:14;display:flex;align-items:center;gap:8px;
+    background:rgba(11,11,16,.72);border:1px solid var(--hair-soft);border-radius:999px;
+    padding:5px 10px 5px 6px;transition:border-color .3s ease, background .3s ease;
+  }
+  .music:hover{border-color:var(--hair)}
+  .music button{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--hair);background:rgba(216,181,103,.08);
+    color:var(--gold-lt);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .music.on button{background:rgba(216,181,103,.24);box-shadow:0 0 16px rgba(216,181,103,.45)}
+  .music button:active{transform:scale(.92)}
+  .music input[type=range]{
+    width:0;opacity:0;transition:width .3s ease, opacity .3s ease;
+    -webkit-appearance:none;appearance:none;height:3px;border-radius:3px;background:rgba(216,181,103,.3);
+  }
+  .music.on input[type=range]{width:64px;opacity:1}
+  .music input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--gold-lt)}
+
+  /* ── القفل والرسالة السرية ── */
+  .lock{max-width:520px;margin:0 auto;text-align:center;padding:34px 24px;border:1px solid var(--hair-soft);
+    background:linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0));}
+  .lock-q{font-family:var(--serif);font-size:clamp(19px,3.4vw,24px);color:var(--ivory);margin:0 0 22px}
+  .lock-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .lock-form input{
+    flex:1 1 180px;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--hair-soft);
+    color:var(--ivory);font-family:var(--sans);font-size:15px;padding:12px 16px;outline:none;
+    transition:border-color .3s ease;
+  }
+  .lock-form input:focus{border-color:var(--gold)}
+  .lock-form button{
+    background:linear-gradient(180deg, rgba(216,181,103,.22), rgba(216,181,103,.06));
+    border:1px solid var(--hair);color:var(--gold-lt);font-family:var(--sans);
+    font-size:13.5px;letter-spacing:.16em;padding:12px 24px;cursor:pointer;transition:border-color .3s ease, transform .3s ease;
+  }
+  .lock-form button:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .lock-hint{margin:16px 0 0;font-size:12px;letter-spacing:.16em;color:var(--muted);opacity:.8}
+  .lock-err{margin:12px 0 0;font-size:13px;color:#e08a8a}
+  .secret{
+    max-width:790px;margin:0 auto;padding:clamp(28px,5vw,52px);border:1px solid var(--hair-soft);
+    background:radial-gradient(120% 90% at 50% 0%, rgba(216,181,103,.08), transparent 60%);
+    text-align:center;opacity:0;transform:translateY(20px) scale(.985);
+    transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1);
+  }
+  .secret.on{opacity:1;transform:none}
+  .secret p{font-family:var(--serif);font-size:clamp(18px,2.6vw,22px);line-height:2.1;color:#efe7d8;margin:0 0 18px}
+  .secret p:last-of-type{margin-bottom:0}
+
+  /* ── العرض السينمائي ── */
+  .cine{
+    position:fixed;inset:0;z-index:65;background:#050508;display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .6s ease;
+  }
+  .cine.open{opacity:1;pointer-events:auto}
+  .cine img{
+    max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;
+    opacity:0;transform:scale(1.06);transition:opacity 1.1s ease, transform 6s linear;
+  }
+  .cine img.show{opacity:1;transform:scale(1)}
+  .cine-cap{
+    position:absolute;bottom:34px;left:0;right:0;text-align:center;color:var(--gold-lt);
+    font-family:var(--serif);font-size:15px;letter-spacing:.3em;opacity:.85;
+  }
+  .cine-close{
+    position:absolute;top:18px;left:18px;width:42px;height:42px;border-radius:50%;
+    background:rgba(11,11,16,.7);border:1px solid var(--hair-soft);color:var(--gold-lt);
+    font-size:16px;cursor:pointer;
+  }
+  .cine-btn{
+    display:inline-flex;align-items:center;gap:10px;margin:34px auto 0;padding:12px 24px;
+    background:transparent;border:1px solid var(--hair);color:var(--gold-lt);
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.18em;cursor:pointer;
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .cine-btn:hover{background:rgba(216,181,103,.1);border-color:var(--gold)}
 </style>
 <noscript><style>
   .intro{display:none !important}
@@ -673,7 +751,8 @@ const CONFIG = {
   heroPhoto: "images/photos/hero.jpg",
   photosFolder: "images/photos/",
   photoPrefix: "photo-",
-  photoCount: 12
+  photoCount: 12,
+  memoriesStart: ""
 };
 </script>
 
@@ -694,6 +773,15 @@ const CONFIG = {
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="frame"><i></i><i></i><i></i><i></i></div>
 <div class="vignette" aria-hidden="true"></div>
+<div class="music" id="music">
+  <button id="musicBtn" type="button" aria-label="شغّل أو وقّف الموسيقى">♪</button>
+  <input id="musicVol" type="range" min="0" max="100" value="45" aria-label="مستوى الصوت">
+</div>
+<div class="cine" id="cine" aria-hidden="true">
+  <img id="cineImg" alt="">
+  <div class="cine-cap" id="cineCap"></div>
+  <button class="cine-close" id="cineClose" type="button" aria-label="إغلاق">✕</button>
+</div>
 <button class="totop" id="totop" type="button" aria-label="ارجع لفوق">↑</button>
 <button class="next-btn" id="nextBtn" type="button">اكتشف المفاجأة التالية <span>›</span></button>
 <div class="rail" id="rail" aria-label="مراحل الرحلة">
@@ -817,6 +905,31 @@ const CONFIG = {
   </div>
 </section>
 
+
+<section id="secret" data-stage="الرسالة السرية">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">مقفولة</span>
+      <h2>الرسالة السرية</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="lock reveal" id="lock">
+      <p class="lock-q">مين اللي الصفحة دي كلها عشانه؟</p>
+      <form class="lock-form" id="lockForm">
+        <input id="lockInput" type="text" placeholder="اكتب الاسم" autocomplete="off" aria-label="الاسم">
+        <button type="submit">افتح</button>
+      </form>
+      <p class="lock-hint">تلميح: أول كلمة في الصفحة</p>
+      <p class="lock-err" id="lockErr" hidden>مش ده… جرّب تاني</p>
+    </div>
+    <div class="secret" id="secretBox" hidden>
+      <p>فيه حاجة كنت عايز أقولها من زمان: انت من الناس اللي الواحد بيفتخر إنه يعرفهم، وأنا محظوظ إنك صاحبي.</p>
+      <p>كل سنة وانت طيب يا <span id="secretName">محمود إبراهيم</span>، وعقبال كل اللي نفسك فيه.</p>
+      <div class="sign"><span></span><em>محمود</em><span></span></div>
+    </div>
+  </div>
+</section>
+
 <section id="wishes" data-stage="الأمنيات">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -852,6 +965,7 @@ const CONFIG = {
       <div class="rule"></div>
     </div>
     <div class="gallery" id="gallery"></div>
+    <div style="text-align:center"><button class="cine-btn" id="cineBtn" type="button" hidden>▶ عرض سينمائي</button></div>
   </div>
 </section>
 
@@ -872,6 +986,22 @@ const CONFIG = {
   </div>
 </section>
 
+
+
+<section id="memories" data-stage="ذكرياتنا مع بعض" hidden>
+  <div class="wrap countdown reveal">
+    <div class="sec-head">
+      <span class="eyebrow">من يومها</span>
+      <h2>عداد الذكريات</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="clock" id="memClock">
+      <div class="unit"><b id="memD">0</b><small>يوم</small></div>
+      <div class="unit"><b id="memH">0</b><small>ساعة</small></div>
+      <div class="unit"><b id="memM">0</b><small>دقيقة</small></div>
+    </div>
+  </div>
+</section>
 
 <section id="finale" data-stage="الختام">
   <p class="fin-eyebrow">آخر حاجة</p>
@@ -900,6 +1030,7 @@ const CONFIG = {
   $('letterName').textContent = name;
   $('candleName').textContent = name;
   if ($('finName')) $('finName').textContent = name;
+  if ($('secretName')) $('secretName').textContent = name;
   $('signature').textContent = CONFIG.signature || "محمود";
   $('navBrand').textContent = "عيد ميلاد " + name;
   $('mono').textContent = name.trim().charAt(0) || "✦";
@@ -1128,6 +1259,7 @@ const CONFIG = {
 
     section.hidden = false;
     navLink.hidden = false;
+    if ($('cineBtn')) $('cineBtn').hidden = false;
     buildRail();
     updateJourney();
   }).catch(function(){});
@@ -1548,6 +1680,152 @@ const CONFIG = {
 
   buildRail();
   updateJourney();
+
+
+  /* ── الموسيقى ── */
+  var musicWrap = $('music'), musicBtn = $('musicBtn'), musicVol = $('musicVol');
+  var actx = null, master = null, musicTimer = null, musicStep = 0, musicOn = false, musicBlocked = false;
+  var SCALE = [261.63, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63];
+  function audioCtx(){
+    if (actx) { if (actx.state === 'suspended' && actx.resume) actx.resume(); return actx; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    actx = new AC();
+    master = actx.createGain();
+    master.gain.value = (parseInt(musicVol && musicVol.value, 10) / 100) * 0.22;
+    master.connect(actx.destination);
+    return actx;
+  }
+  function pluck(f, t, dur, g){
+    var o = actx.createOscillator(), gn = actx.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.linearRampToValueAtTime(g, t + 0.06);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(gn); gn.connect(master); o.start(t); o.stop(t + dur + 0.08);
+  }
+  function musicTick(){
+    if (!actx) return;
+    var t = actx.currentTime + 0.06;
+    var n = SCALE[musicStep % SCALE.length];
+    pluck(n, t, 1.9, 0.5);
+    if (musicStep % 4 === 0) pluck(n / 2, t, 2.6, 0.3);
+    if (musicStep % 8 === 5) pluck(n * 1.5, t + 0.28, 1.4, 0.22);
+    musicStep++;
+  }
+  function startMusic(){
+    if (musicOn || musicBlocked) return;
+    if (!audioCtx()) return;
+    musicOn = true;
+    if (musicWrap) musicWrap.classList.add('on');
+    if (musicBtn) musicBtn.textContent = '❚❚';
+    musicTick();
+    musicTimer = setInterval(musicTick, 950);
+  }
+  function stopMusic(){
+    musicOn = false;
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    if (musicWrap) musicWrap.classList.remove('on');
+    if (musicBtn) musicBtn.textContent = '♪';
+  }
+  if (musicBtn) musicBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (musicOn) { musicBlocked = true; stopMusic(); }
+    else { musicBlocked = false; startMusic(); }
+  });
+  if (musicVol) musicVol.addEventListener('input', function(){
+    if (master) master.gain.value = (parseInt(musicVol.value, 10) / 100) * 0.22;
+  });
+  document.addEventListener('pointerdown', function(e){
+    if (musicOn || musicBlocked) return;
+    if (e.target && e.target.closest && e.target.closest('.music')) return;
+    startMusic();
+  }, { passive: true });
+
+  /* ── الرسالة السرية ── */
+  var lockForm = $('lockForm'), lockInput = $('lockInput'), lockErr = $('lockErr');
+  var lockBox = $('lock'), secretBox = $('secretBox');
+  function normAr(v){
+    return (v || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآا]/g, 'ا').replace(/\s+/g, ' ').trim();
+  }
+  if (lockForm) {
+    lockForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = normAr(lockInput.value);
+      if (v.indexOf('محمود') >= 0) {
+        lockBox.hidden = true;
+        secretBox.hidden = false;
+        requestAnimationFrame(function(){ secretBox.classList.add('on'); });
+        fxApi.burst(window.innerWidth / 2, window.innerHeight * 0.38, 42, 7);
+        fxApi.hearts(12);
+        fxApi.fireworks(2);
+      } else {
+        lockErr.hidden = false;
+        lockInput.value = '';
+        lockInput.focus();
+      }
+    });
+  }
+
+  /* ── العرض السينمائي ── */
+  var cine = $('cine'), cineImg = $('cineImg'), cineCap = $('cineCap'), cineBtn = $('cineBtn');
+  var cineTimer = null, cineIdx = 0, cineList = [];
+  function cineShow(i){
+    if (!cineList.length) return;
+    cineIdx = (i + cineList.length) % cineList.length;
+    cineImg.classList.remove('show');
+    setTimeout(function(){
+      cineImg.src = cineList[cineIdx];
+      cineCap.textContent = (cineIdx + 1) + ' / ' + cineList.length;
+      requestAnimationFrame(function(){ cineImg.classList.add('show'); });
+    }, 300);
+  }
+  function cineOpen(){
+    cineList = collectPhotos();
+    if (!cineList.length || !cine) return;
+    cine.classList.add('open');
+    cine.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    cineShow(0);
+    if (cineTimer) clearInterval(cineTimer);
+    cineTimer = setInterval(function(){ cineShow(cineIdx + 1); }, 3600);
+  }
+  function cineClose(){
+    if (!cine) return;
+    cine.classList.remove('open');
+    cine.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (cineTimer) { clearInterval(cineTimer); cineTimer = null; }
+  }
+  if (cineBtn) cineBtn.addEventListener('click', cineOpen);
+  if (cine) {
+    $('cineClose').addEventListener('click', cineClose);
+    cine.addEventListener('click', function(e){ if (e.target === cine) cineClose(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cineClose(); });
+  }
+
+  /* ── عداد الذكريات ── */
+  var memRaw = (CONFIG.memoriesStart || '').trim();
+  if (memRaw) {
+    var mp = memRaw.split(/[-\/]/).map(function(n){ return parseInt(n, 10); });
+    if (mp.length === 3 && mp[0] && mp[1] && mp[2]) {
+      var memSec = $('memories');
+      var start = new Date(mp[0], mp[1] - 1, mp[2], 0, 0, 0, 0);
+      if (!isNaN(start.getTime()) && start.getTime() <= Date.now()) {
+        memSec.hidden = false;
+        var fmt2 = function(v){ return v < 10 ? '0' + v : String(v); };
+        var memTick = function(){
+          var diff = Math.max(0, Date.now() - start.getTime());
+          var mins = Math.floor(diff / 60000);
+          $('memD').textContent = Math.floor(mins / 1440);
+          $('memH').textContent = fmt2(Math.floor(mins % 1440 / 60));
+          $('memM').textContent = fmt2(mins % 60);
+        };
+        memTick();
+        setInterval(memTick, 30000);
+      }
+    }
+  }
 
   /* ── لو الصفحة اتخفت، وقّف الرسم ── */
   document.addEventListener('visibilitychange', function(){
