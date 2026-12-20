@@ -1497,7 +1497,8 @@ const CONFIG = {
       });
     }
     if (railFill) railFill.style.transform = 'scaleX(' + ((cur + 1) / stageEls.length).toFixed(3) + ')';
-    if (nextBtn) nextBtn.classList.toggle('on', cur < stageEls.length - 1 && introDone);
+    var finTop = finale ? finale.getBoundingClientRect().top : 1e9;
+    if (nextBtn) nextBtn.classList.toggle('on', cur < stageEls.length - 1 && introDone && finTop > window.innerHeight * 0.55);
   }
   var jTick = false;
   window.addEventListener('scroll', function(){
